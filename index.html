@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tax Incentives & FDI in Egypt</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --secondary: #c53030;
+            --accent: #d69e2e;
+            --bg-light: #f7fafc;
+        }
+
+        [dir="rtl"] { font-family: 'Cairo', sans-serif; }
+        [dir="ltr"] { font-family: 'Inter', sans-serif; }
+
+        .serif { font-family: 'Playfair Display', serif; }
+        [dir="rtl"] .serif { font-family: 'Cairo', sans-serif; }
+
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            min-height: 100vh;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-light {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #f6ad55, #ed8936, #dd6b20);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gradient-border {
+            position: relative;
+        }
+
+        .gradient-border::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 2px;
+            background: linear-gradient(135deg, #ed8936, #dd6b20, #c53030);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .section-card {
+            transition: all 0.3s ease;
+        }
+
+        .section-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #ed8936, #dd6b20);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -30px;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ed8936, #dd6b20);
+            box-shadow: 0 0 20px rgba(237, 137, 54, 0.5);
+        }
+
+        [dir="rtl"] .timeline-item::before {
+            left: auto;
+            right: -30px;
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .accordion-content.open {
+            max-height: 1000px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 350px;
+        }
+
+        @media (max-width: 768px) {
+            .chart-container { height: 280px; }
+        }
+
+        .citation {
+            cursor: help;
+            color: #ed8936;
+            font-size: 0.75em;
+            vertical-align: super;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .citation:hover {
+            color: #dd6b20;
+            text-decoration: underline;
+        }
+
+        .lang-btn {
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn.active {
+            background: linear-gradient(135deg, #ed8936, #dd6b20);
+            color: white;
+        }
+
+        .hidden { display: none !important; }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1e293b; }
+        ::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+        .table-modern {
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .table-modern th, .table-modern td {
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: 1rem;
+        }
+
+        .table-modern th {
+            background: rgba(237, 137, 54, 0.2);
+        }
+
+        .pulse-dot {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body class="text-gray-100">
+    <!-- Language Toggle -->
+    <div class="fixed top-4 right-4 z-50 flex gap-2 glass rounded-full p-1">
+        <button onclick="setLanguage('en')" id="btn-en" class="lang-btn active px-4 py-2 rounded-full text-sm font-semibold">EN</button>
+        <button onclick="setLanguage('ar')" id="btn-ar" class="lang-btn px-4 py-2 rounded-full text-sm font-semibold">عربي</button>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-orange-500/10 rounded-full blur-3xl animate-float"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-red-500/10 rounded-full blur-3xl animate-float" style="animation-delay: -3s;"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-6 max-w-5xl">
+            <p class="text-orange-400 font-semibold tracking-widest uppercase mb-4 en">Economic Research Report</p>
+            <p class="text-orange-400 font-semibold tracking-widest uppercase mb-4 ar hidden">تقرير بحث اقتصادي</p>
+
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold serif mb-6 leading-tight">
+                <span class="en">Tax Incentives and Foreign Direct Investment in <span class="gradient-text">Egypt</span></span>
+                <span class="ar hidden">الحوافز الضريبية والاستثمار الأجنبي المباشر في <span class="gradient-text">مصر</span></span>
+            </h1>
+
+            <p class="text-xl text-gray-400 max-w-3xl mx-auto mb-12 en">A comprehensive analysis of legal frameworks, historical economic policies, and contemporary reforms governing foreign capital inflows</p>
+            <p class="text-xl text-gray-400 max-w-3xl mx-auto mb-12 ar hidden">تحليل شامل للأطر القانونية والسياسات الاقتصادية التاريخية والإصلاحات المعاصرة التي تحكم تدفقات رأس المال الأجنبي</p>
+
+            <div class="flex flex-wrap justify-center gap-3 mb-12">
+                <span class="glass px-4 py-2 rounded-full text-sm en">Finance</span>
+                <span class="glass px-4 py-2 rounded-full text-sm ar hidden">المالية</span>
+                <span class="glass px-4 py-2 rounded-full text-sm en">Public Policy</span>
+                <span class="glass px-4 py-2 rounded-full text-sm ar hidden">السياسة العامة</span>
+                <span class="glass px-4 py-2 rounded-full text-sm en">Emerging Markets</span>
+                <span class="glass px-4 py-2 rounded-full text-sm ar hidden">الأسواق الناشئة</span>
+            </div>
+
+            <a href="#content" class="inline-flex items-center gap-2 bg-gradient-to-r from-orange-500 to-red-600 px-8 py-4 rounded-full font-semibold hover:opacity-90 transition">
+                <span class="en">Explore Research</span>
+                <span class="ar hidden">استكشف البحث</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+            </a>
+        </div>
+
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2">
+            <div class="w-6 h-10 border-2 border-gray-600 rounded-full flex justify-center pt-2">
+                <div class="w-1 h-3 bg-orange-500 rounded-full animate-bounce"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-40 glass-light text-gray-800 shadow-lg">
+        <div class="max-w-7xl mx-auto px-6 py-4 overflow-x-auto">
+            <div class="flex gap-8 min-w-max">
+                <a href="#purpose" class="nav-link text-sm font-medium whitespace-nowrap en">Purpose</a>
+                <a href="#purpose" class="nav-link text-sm font-medium whitespace-nowrap ar hidden">الغرض</a>
+                <a href="#introduction" class="nav-link text-sm font-medium whitespace-nowrap en">Introduction</a>
+                <a href="#introduction" class="nav-link text-sm font-medium whitespace-nowrap ar hidden">المقدمة</a>
+                <a href="#history" class="nav-link text-sm font-medium whitespace-nowrap en">Historical Evolution</a>
+                <a href="#history" class="nav-link text-sm font-medium whitespace-nowrap ar hidden">التطور التاريخي</a>
+                <a href="#law72" class="nav-link text-sm font-medium whitespace-nowrap en">Law 72/2017</a>
+                <a href="#law72" class="nav-link text-sm font-medium whitespace-nowrap ar hidden">قانون 72/2017</a>
+                <a href="#reforms" class="nav-link text-sm font-medium whitespace-nowrap en">2023-2024 Reforms</a>
+                <a href="#reforms" class="nav-link text-sm font-medium whitespace-nowrap ar hidden">إصلاحات 2023-2024</a>
+                <a href="#sectors" class="nav-link text-sm font-medium whitespace-nowrap en">Green Hydrogen</a>
+                <a href="#sectors" class="nav-link text-sm font-medium whitespace-nowrap ar hidden">الهيدروجين الأخضر</a>
+                <a href="#analysis" class="nav-link text-sm font-medium whitespace-nowrap en">Economic Analysis</a>
+                <a href="#analysis" class="nav-link text-sm font-medium whitespace-nowrap ar hidden">التحليل الاقتصادي</a>
+                <a href="#comparative" class="nav-link text-sm font-medium whitespace-nowrap en">Comparative</a>
+                <a href="#comparative" class="nav-link text-sm font-medium whitespace-nowrap ar hidden">المقارنة</a>
+                <a href="#conclusion" class="nav-link text-sm font-medium whitespace-nowrap en">Conclusion</a>
+                <a href="#conclusion" class="nav-link text-sm font-medium whitespace-nowrap ar hidden">الخلاصة</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="content" class="max-w-6xl mx-auto px-6 py-16 space-y-24">
+
+        <!-- Purpose Section -->
+        <section id="purpose" class="section-card glass rounded-3xl p-8 md:p-12">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="w-12 h-12 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl flex items-center justify-center text-white font-bold text-xl">1</div>
+                <h2 class="text-3xl font-bold serif en">Purpose of the Research</h2>
+                <h2 class="text-3xl font-bold serif ar hidden">الغرض من البحث</h2>
+            </div>
+            <div class="prose prose-lg prose-invert max-w-none">
+                <p class="text-gray-300 leading-relaxed en">
+                    The primary purpose of this research is to critically analyze the efficacy of tax incentives as a policy tool for attracting Foreign Direct Investment (FDI) in Egypt. It aims to evaluate whether the shift from broad "tax holidays" to performance-based "investment allowances" and recent "cash incentives" has successfully integrated Egypt into global value chains or merely perpetuated a rentier economic model.<span class="citation" title="Mohieldin et al., 2024">⁷</span>
+                </p>
+                <p class="text-gray-300 leading-relaxed ar hidden">
+                    الغرض الأساسي من هذا البحث هو التحليل النقدي لفعالية الحوافز الضريبية كأداة سياسية لجذب الاستثمار الأجنبي المباشر في مصر. يهدف إلى تقييم ما إذا كان التحول من "الإعفاءات الضريبية" الواسعة إلى "مخصصات الاستثمار" القائمة على الأداء و"الحوافز النقدية" الأخيرة قد نجح في دمج مصر في سلاسل القيمة العالمية أم أنه استمر في نموذج الاقتصاد الريعي.<span class="citation">⁷</span>
+                </p>
+                <p class="text-gray-300 leading-relaxed mt-4 en">
+                    The report seeks to provide decision-makers and investors with a clear understanding of the legislative landscape—specifically Investment Law No. 72 of 2017 and Law No. 160 of 2023—while grounding the analysis in academic literature to distinguish between statutory intent and economic reality.<span class="citation" title="GAFI, 2017">³</span>
+                </p>
+                <p class="text-gray-300 leading-relaxed mt-4 ar hidden">
+                    يسعى التقرير إلى تزويد صناع القرار والمستثمرين بفهم واضح للمشهد التشريعي - وتحديداً قانون الاستثمار رقم 72 لعام 2017 والقانون رقم 160 لعام 2023 - مع تأسيس التحليل على الأدبيات الأكاديمية للتمييز بين النية القانونية والواقع الاقتصادي.<span class="citation">³</span>
+                </p>
+            </div>
+        </section>
+
+        <!-- Research Subject -->
+        <section class="section-card glass rounded-3xl p-8 md:p-12">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="w-12 h-12 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl flex items-center justify-center text-white font-bold text-xl">2</div>
+                <h2 class="text-3xl font-bold serif en">Research Subject</h2>
+                <h2 class="text-3xl font-bold serif ar hidden">موضوع البحث</h2>
+            </div>
+            <div class="bg-gradient-to-r from-orange-500/10 to-red-500/10 border-l-4 border-orange-500 p-6 rounded-r-xl">
+                <p class="text-gray-200 text-lg en">
+                    <strong>Tax Incentives and Foreign Direct Investment in Egypt:</strong> An investigation into the legal frameworks, historical economic policies, and contemporary reforms governing foreign capital inflows, with a specific focus on the trade-off between fiscal expenditures (tax breaks) and economic development outcomes (industrialization and employment).
+                </p>
+                <p class="text-gray-200 text-lg ar hidden">
+                    <strong>الحوافز الضريبية والاستثمار الأجنبي المباشر في مصر:</strong> تحقيق في الأطر القانونية والسياسات الاقتصادية التاريخية والإصلاحات المعاصرة التي تحكم تدفقات رأس المال الأجنبي، مع التركيز بشكل خاص على المفاضلة بين النفقات المالية (الإعفاءات الضريبية) ونتائج التنمية الاقتصادية (التصنيع والتوظيف).
+                </p>
+            </div>
+        </section>
+
+        <!-- Introduction Section -->
+        <section id="introduction" class="section-card glass rounded-3xl p-8 md:p-12">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="w-12 h-12 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl flex items-center justify-center text-white font-bold text-xl">3</div>
+                <h2 class="text-3xl font-bold serif en">Introduction: The Strategic Imperative</h2>
+                <h2 class="text-3xl font-bold serif ar hidden">المقدمة: الضرورة الاستراتيجية</h2>
+            </div>
+
+            <div class="prose prose-lg prose-invert max-w-none mb-12">
+                <p class="text-gray-300 leading-relaxed en">
+                    The pursuit of Foreign Direct Investment (FDI) has been a central tenet of Egypt's economic strategy for over half a century, serving as a critical mechanism to bridge the persistent gap between domestic savings and the capital formation required for development.<span class="citation" title="Expolink, 2025">¹</span> In the context of a nation grappling with rapid population growth, fiscal deficits, and periodic foreign exchange shortages, the state has historically utilized the fiscal code—specifically tax incentives—as a primary lever to attract global capital.<span class="citation" title="Massoud, 2017">²</span>
+                </p>
+                <p class="text-gray-300 leading-relaxed ar hidden">
+                    كان السعي وراء الاستثمار الأجنبي المباشر ركيزة أساسية في استراتيجية مصر الاقتصادية لأكثر من نصف قرن، حيث يعمل كآلية حاسمة لسد الفجوة المستمرة بين المدخرات المحلية وتكوين رأس المال المطلوب للتنمية.<span class="citation">¹</span>
+                </p>
+                <p class="text-gray-300 leading-relaxed mt-4 en">
+                    As scholars like Galal Amin have argued in seminal works such as <em>Egypt's Economic Predicament</em>, the Egyptian state has often functioned as a "rentier" entity, relying on external sources of revenue—oil, the Suez Canal, tourism, and foreign aid—rather than developing a robust domestic productive base.<span class="citation" title="Amin, 1995">⁵</span>
+                </p>
+                <p class="text-gray-300 leading-relaxed mt-4 ar hidden">
+                    كما أوضح علماء مثل جلال أمين في أعمال رائدة مثل "المأزق الاقتصادي المصري"، فإن الدولة المصرية غالباً ما عملت ككيان "ريعي"، معتمدة على مصادر خارجية للإيرادات - النفط، قناة السويس، السياحة، والمعونات الأجنبية - بدلاً من تطوير قاعدة إنتاجية محلية قوية.<span class="citation">⁵</span>
+                </p>
+            </div>
+
+            <!-- Sub-sections -->
+            <div class="space-y-8">
+                <div class="bg-slate-800/50 rounded-2xl p-6">
+                    <h3 class="text-xl font-bold text-orange-400 mb-4 en">1.1 Defining the Scope: Tax Incentives vs. Fundamentals</h3>
+                    <h3 class="text-xl font-bold text-orange-400 mb-4 ar hidden">1.1 تحديد النطاق: الحوافز الضريبية مقابل الأساسيات</h3>
+                    <p class="text-gray-300 en">
+                        It is essential to distinguish between the two primary drivers of investment decisions: <strong>economic fundamentals</strong> (market size, infrastructure quality, labor skills, political stability) and <strong>fiscal incentives</strong> (tax exemptions, customs drawbacks, subsidized land). Theodore Moran, in <em>Harnessing Foreign Direct Investment for Development</em>, warns that while incentives can be effective in attracting export-oriented industries, they are often redundant for market-seeking FDI.<span class="citation" title="Moran, 2006">¹¹</span>
+                    </p>
+                    <p class="text-gray-300 ar hidden">
+                        من الضروري التمييز بين المحركين الرئيسيين لقرارات الاستثمار: <strong>الأساسيات الاقتصادية</strong> (حجم السوق، جودة البنية التحتية، مهارات العمالة، الاستقرار السياسي) و<strong>الحوافز المالية</strong> (الإعفاءات الضريبية، استرداد الجمارك، الأراضي المدعومة).<span class="citation">¹¹</span>
+                    </p>
+                </div>
+
+                <div class="bg-slate-800/50 rounded-2xl p-6">
+                    <h3 class="text-xl font-bold text-orange-400 mb-4 en">1.2 The Global Context: BEPS and the End of Tax Havens</h3>
+                    <h3 class="text-xl font-bold text-orange-400 mb-4 ar hidden">1.2 السياق العالمي: BEPS ونهاية الملاذات الضريبية</h3>
+                    <p class="text-gray-300 en">
+                        Egypt's current policy formulation occurs in the shadow of the OECD's Base Erosion and Profit Shifting (BEPS) initiative. As detailed in <em>Tax Incentives in the BEPS Era</em> (2018), the global tax environment has become increasingly hostile to "harmful tax practices," particularly tax holidays that allow MNEs to shift profits without real economic substance.<span class="citation" title="IBFD, 2018">¹⁵</span> Egypt's legislative shift in 2017—from granting tax holidays to offering investment tax credits—is a direct response to this global governance shift.
+                    </p>
+                    <p class="text-gray-300 ar hidden">
+                        تتم صياغة سياسة مصر الحالية في ظل مبادرة منظمة التعاون الاقتصادي والتنمية لتآكل القاعدة الضريبية وتحويل الأرباح (BEPS). كما هو مفصل في "الحوافز الضريبية في عصر BEPS" (2018)، أصبحت البيئة الضريبية العالمية معادية بشكل متزايد لـ "الممارسات الضريبية الضارة".<span class="citation">¹⁵</span>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Historical Evolution Section -->
+        <section id="history" class="section-card glass rounded-3xl p-8 md:p-12">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="w-12 h-12 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl flex items-center justify-center text-white font-bold text-xl">4</div>
+                <h2 class="text-3xl font-bold serif en">Historical Evolution of Investment Policy</h2>
+                <h2 class="text-3xl font-bold serif ar hidden">التطور التاريخي لسياسة الاستثمار</h2>
+            </div>
+
+            <div class="relative border-l-2 border-orange-500/30 ml-4 pl-8 space-y-12">
+                <!-- Timeline Item 1 -->
+                <div class="timeline-item relative">
+                    <span class="text-orange-400 font-semibold en">1952-1974</span>
+                    <span class="text-orange-400 font-semibold ar hidden">1952-1974</span>
+                    <h3 class="text-xl font-bold mt-2 mb-3 en">The Nasserist Legacy</h3>
+                    <h3 class="text-xl font-bold mt-2 mb-3 ar hidden">إرث ناصر</h3>
+                    <p class="text-gray-300 en">
+                        Following the 1952 revolution, the Egyptian economy was characterized by central planning, nationalization, and import-substitution industrialization (ISI). Foreign capital was largely excluded, and the tax system was used primarily for redistribution rather than attraction.<span class="citation" title="Mohieldin et al., 2024">⁸</span>
+                    </p>
+                    <p class="text-gray-300 ar hidden">
+                        بعد ثورة 1952، تميز الاقتصاد المصري بالتخطيط المركزي والتأميم والتصنيع بإحلال الواردات. تم استبعاد رأس المال الأجنبي إلى حد كبير.<span class="citation">⁸</span>
+                    </p>
+                </div>
+
+                <!-- Timeline Item 2 -->
+                <div class="timeline-item relative">
+                    <span class="text-orange-400 font-semibold">1974</span>
+                    <h3 class="text-xl font-bold mt-2 mb-3 en">The Open Door Policy (Infitah) - Law 43 of 1974</h3>
+                    <h3 class="text-xl font-bold mt-2 mb-3 ar hidden">سياسة الانفتاح - القانون 43 لعام 1974</h3>
+                    <p class="text-gray-300 en">
+                        Under President Anwar Sadat, Egypt enacted Law 43 of 1974, launching the <em>Infitah</em> (Open Door) policy. This was the first major attempt to use tax incentives to attract FDI. The law offered <strong>five-year tax holidays</strong> and exempted foreign companies from many labor regulations.<span class="citation" title="Amin, 1995">⁶</span>
+                    </p>
+                    <p class="text-gray-300 ar hidden">
+                        في عهد الرئيس أنور السادات، أصدرت مصر القانون 43 لعام 1974، مطلقة سياسة "الانفتاح". كانت هذه أول محاولة كبرى لاستخدام الحوافز الضريبية لجذب الاستثمار الأجنبي المباشر. قدم القانون <strong>إعفاءات ضريبية لمدة خمس سنوات</strong>.<span class="citation">⁶</span>
+                    </p>
+                    <div class="mt-4 bg-red-500/10 border-l-4 border-red-500 p-4 rounded-r">
+                        <p class="text-sm text-gray-400 en"><strong>Critical Analysis:</strong> Galal Amin argues this era did not lead to productive industrialization but rather fueled a consumption boom and speculative investment in real estate and banking.</p>
+                        <p class="text-sm text-gray-400 ar hidden"><strong>تحليل نقدي:</strong> يرى جلال أمين أن هذه الحقبة لم تؤد إلى تصنيع منتج بل غذت طفرة استهلاكية واستثماراً مضارباً في العقارات والمصارف.</p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 3 -->
+                <div class="timeline-item relative">
+                    <span class="text-orange-400 font-semibold">1997</span>
+                    <h3 class="text-xl font-bold mt-2 mb-3 en">The Mubarak Era - Law 8 of 1997</h3>
+                    <h3 class="text-xl font-bold mt-2 mb-3 ar hidden">عصر مبارك - القانون 8 لعام 1997</h3>
+                    <p class="text-gray-300 mb-4 en">
+                        This law institutionalized the incentives of the <em>Infitah</em> on a grander scale:<span class="citation" title="Massoud, 2017">²</span>
+                    </p>
+                    <p class="text-gray-300 mb-4 ar hidden">
+                        أضفى هذا القانون الطابع المؤسسي على حوافز الانفتاح على نطاق أوسع:<span class="citation">²</span>
+                    </p>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex items-start gap-2">
+                            <span class="text-orange-400">•</span>
+                            <span class="en"><strong>5 years</strong> tax holiday for all projects</span>
+                            <span class="ar hidden"><strong>5 سنوات</strong> إعفاء ضريبي لجميع المشاريع</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-orange-400">•</span>
+                            <span class="en"><strong>10 years</strong> for projects in new industrial zones</span>
+                            <span class="ar hidden"><strong>10 سنوات</strong> للمشاريع في المناطق الصناعية الجديدة</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-orange-400">•</span>
+                            <span class="en"><strong>20 years</strong> for projects outside the "Old Valley"</span>
+                            <span class="ar hidden"><strong>20 سنة</strong> للمشاريع خارج "الوادي القديم"</span>
+                        </li>
+                    </ul>
+                    <div class="mt-4 bg-yellow-500/10 border-l-4 border-yellow-500 p-4 rounded-r">
+                        <p class="text-sm text-gray-400 en"><strong>"Churning" Problem:</strong> Investors often closed companies after the 5-year holiday expired and reopened them under new names to renew the exemption.</p>
+                        <p class="text-sm text-gray-400 ar hidden"><strong>مشكلة "التدوير":</strong> غالباً ما كان المستثمرون يغلقون الشركات بعد انتهاء الإعفاء الضريبي لخمس سنوات ويعيدون فتحها بأسماء جديدة لتجديد الإعفاء.</p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 4 -->
+                <div class="timeline-item relative">
+                    <span class="text-orange-400 font-semibold">2011-2017</span>
+                    <h3 class="text-xl font-bold mt-2 mb-3 en">Post-2011 Crisis and the Need for a New Paradigm</h3>
+                    <h3 class="text-xl font-bold mt-2 mb-3 ar hidden">أزمة ما بعد 2011 والحاجة إلى نموذج جديد</h3>
+                    <p class="text-gray-300 en">
+                        The political turmoil following the 2011 revolution led to capital flight and a collapse in FDI. Foreign reserves dwindled, and the budget deficit soared. The post-2014 government faced a dilemma: it needed FDI desperately but could no longer afford the generous tax holidays due to fiscal consolidation demands from the IMF.<span class="citation" title="Mohieldin et al., 2024">⁸</span> This tension birthed <strong>Investment Law No. 72 of 2017</strong>.
+                    </p>
+                    <p class="text-gray-300 ar hidden">
+                        أدى الاضطراب السياسي بعد ثورة 2011 إلى هروب رأس المال وانهيار في الاستثمار الأجنبي المباشر. تضاءلت الاحتياطيات الأجنبية وارتفع عجز الموازنة. هذا التوتر أدى إلى ولادة <strong>قانون الاستثمار رقم 72 لعام 2017</strong>.<span class="citation">⁸</span>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Law 72/2017 Section -->
+        <section id="law72" class="section-card glass rounded-3xl p-8 md:p-12">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="w-12 h-12 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl flex items-center justify-center text-white font-bold text-xl">5</div>
+                <h2 class="text-3xl font-bold serif en">Investment Law No. 72 of 2017</h2>
+                <h2 class="text-3xl font-bold serif ar hidden">قانون الاستثمار رقم 72 لعام 2017</h2>
+            </div>
+
+            <p class="text-gray-300 mb-8 en">
+                Investment Law No. 72 of 2017 serves as the constitution for foreign and domestic investment in Egypt. It is structured around three pillars: <strong>Guarantees</strong>, <strong>Incentives</strong>, and <strong>Facilitation</strong>.<span class="citation" title="GAFI, 2017">³</span>
+            </p>
+            <p class="text-gray-300 mb-8 ar hidden">
+                يعمل قانون الاستثمار رقم 72 لعام 2017 كدستور للاستثمار الأجنبي والمحلي في مصر. يرتكز على ثلاثة أعمدة: <strong>الضمانات</strong> و<strong>الحوافز</strong> و<strong>التسهيلات</strong>.<span class="citation">³</span>
+            </p>
+
+            <!-- Accordion Items -->
+            <div class="space-y-4">
+                <!-- Investment Guarantees -->
+                <div class="bg-slate-800/50 rounded-2xl overflow-hidden">
+                    <button onclick="toggleAccordion(this)" class="w-full p-6 flex justify-between items-center text-left hover:bg-slate-700/50 transition">
+                        <span class="font-bold text-lg en">3.1 Investment Guarantees: The Bedrock of Confidence</span>
+                        <span class="font-bold text-lg ar hidden">3.1 ضمانات الاستثمار: أساس الثقة</span>
+                        <svg class="w-6 h-6 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="p-6 pt-0 space-y-4">
+                            <div class="flex items-start gap-3">
+                                <span class="text-green-400 text-xl">✓</span>
+                                <div>
+                                    <strong class="en">Fair and Equitable Treatment (Article 3):</strong>
+                                    <strong class="ar hidden">المعاملة العادلة والمنصفة (المادة 3):</strong>
+                                    <p class="text-gray-400 text-sm en">Foreign investors receive treatment equal to Egyptian nationals.</p>
+                                    <p class="text-gray-400 text-sm ar hidden">يحصل المستثمرون الأجانب على معاملة مساوية للمواطنين المصريين.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="text-green-400 text-xl">✓</span>
+                                <div>
+                                    <strong class="en">Protection Against Expropriation (Article 4):</strong>
+                                    <strong class="ar hidden">الحماية من نزع الملكية (المادة 4):</strong>
+                                    <p class="text-gray-400 text-sm en">Assets cannot be nationalized except by court order with fair compensation.</p>
+                                    <p class="text-gray-400 text-sm ar hidden">لا يمكن تأميم الأصول إلا بأمر قضائي مع تعويض عادل.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="text-green-400 text-xl">✓</span>
+                                <div>
+                                    <strong class="en">Repatriation of Profits (Article 6):</strong>
+                                    <strong class="ar hidden">تحويل الأرباح (المادة 6):</strong>
+                                    <p class="text-gray-400 text-sm en">Right to transfer profits abroad in convertible currency.</p>
+                                    <p class="text-gray-400 text-sm ar hidden">الحق في تحويل الأرباح إلى الخارج بالعملة القابلة للتحويل.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Incentive Regime -->
+                <div class="bg-slate-800/50 rounded-2xl overflow-hidden">
+                    <button onclick="toggleAccordion(this)" class="w-full p-6 flex justify-between items-center text-left hover:bg-slate-700/50 transition">
+                        <span class="font-bold text-lg en">3.2 The Incentive Regime: From Holidays to Allowances</span>
+                        <span class="font-bold text-lg ar hidden">3.2 نظام الحوافز: من الإعفاءات إلى المخصصات</span>
+                        <svg class="w-6 h-6 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="p-6 pt-0">
+                            <p class="text-gray-300 mb-4 en">The core innovation is the shift from time-based tax exemptions to performance-based tax deductions. Article 11 introduces "Special Incentives" as deductions from net taxable profits.<span class="citation" title="IDA, 2025">¹⁹</span></p>
+                            <p class="text-gray-300 mb-4 ar hidden">الابتكار الأساسي هو التحول من الإعفاءات الضريبية المحددة بالوقت إلى الخصومات الضريبية القائمة على الأداء.<span class="citation">¹⁹</span></p>
+
+                            <div class="grid md:grid-cols-2 gap-4 mt-6">
+                                <div class="bg-gradient-to-br from-orange-500/20 to-orange-600/10 p-6 rounded-xl border border-orange-500/30">
+                                    <h4 class="font-bold text-orange-400 mb-2 en">Sector A: 50% Deduction</h4>
+                                    <h4 class="font-bold text-orange-400 mb-2 ar hidden">القطاع أ: خصم 50%</h4>
+                                    <p class="text-sm text-gray-400 en">SCZone, Golden Triangle, Upper Egypt, border governorates</p>
+                                    <p class="text-sm text-gray-400 ar hidden">المنطقة الاقتصادية لقناة السويس، المثلث الذهبي، صعيد مصر، المحافظات الحدودية</p>
+                                </div>
+                                <div class="bg-gradient-to-br from-blue-500/20 to-blue-600/10 p-6 rounded-xl border border-blue-500/30">
+                                    <h4 class="font-bold text-blue-400 mb-2 en">Sector B: 30% Deduction</h4>
+                                    <h4 class="font-bold text-blue-400 mb-2 ar hidden">القطاع ب: خصم 30%</h4>
+                                    <p class="text-sm text-gray-400 en">Rest of Egypt for strategic industries (textiles, automotive, pharma)</p>
+                                    <p class="text-sm text-gray-400 ar hidden">بقية مصر للصناعات الاستراتيجية (النسيج، السيارات، الأدوية)</p>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 bg-slate-700/50 p-4 rounded-xl">
+                                <p class="text-sm text-gray-400 en"><strong>Cap:</strong> Total deduction cannot exceed 80% of paid-up capital. Applied annually for up to 7 years.</p>
+                                <p class="text-sm text-gray-400 ar hidden"><strong>الحد الأقصى:</strong> لا يمكن أن يتجاوز إجمالي الخصم 80% من رأس المال المدفوع. يُطبق سنوياً لمدة تصل إلى 7 سنوات.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Incentives -->
+                <div class="bg-slate-800/50 rounded-2xl overflow-hidden">
+                    <button onclick="toggleAccordion(this)" class="w-full p-6 flex justify-between items-center text-left hover:bg-slate-700/50 transition">
+                        <span class="font-bold text-lg en">3.3 Additional Incentives (Article 13)</span>
+                        <span class="font-bold text-lg ar hidden">3.3 حوافز إضافية (المادة 13)</span>
+                        <svg class="w-6 h-6 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="p-6 pt-0 grid md:grid-cols-2 gap-4">
+                            <div class="flex items-start gap-3">
+                                <span class="text-orange-400">⚡</span>
+                                <div>
+                                    <strong class="en">Utility Subsidies</strong>
+                                    <strong class="ar hidden">دعم المرافق</strong>
+                                    <p class="text-gray-400 text-sm en">State covers portion of water, electricity, gas connection costs</p>
+                                    <p class="text-gray-400 text-sm ar hidden">تتحمل الدولة جزءاً من تكاليف توصيل المياه والكهرباء والغاز</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="text-orange-400">👥</span>
+                                <div>
+                                    <strong class="en">Training Subsidies</strong>
+                                    <strong class="ar hidden">دعم التدريب</strong>
+                                    <p class="text-gray-400 text-sm en">State covers technical training costs for Egyptian labor</p>
+                                    <p class="text-gray-400 text-sm ar hidden">تتحمل الدولة تكاليف التدريب الفني للعمالة المصرية</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="text-orange-400">🏗️</span>
+                                <div>
+                                    <strong class="en">Land Refunds</strong>
+                                    <strong class="ar hidden">استرداد الأراضي</strong>
+                                    <p class="text-gray-400 text-sm en">50% refund if production begins within 2 years</p>
+                                    <p class="text-gray-400 text-sm ar hidden">استرداد 50% إذا بدأ الإنتاج خلال عامين</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="text-orange-400">📦</span>
+                                <div>
+                                    <strong class="en">Customs Facilitation</strong>
+                                    <strong class="ar hidden">تسهيلات جمركية</strong>
+                                    <p class="text-gray-400 text-sm en">Private customs zones for faster logistics</p>
+                                    <p class="text-gray-400 text-sm ar hidden">مناطق جمركية خاصة لتسريع اللوجستيات</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Free Zones -->
+                <div class="bg-slate-800/50 rounded-2xl overflow-hidden">
+                    <button onclick="toggleAccordion(this)" class="w-full p-6 flex justify-between items-center text-left hover:bg-slate-700/50 transition">
+                        <span class="font-bold text-lg en">3.4 The Free Zone System</span>
+                        <span class="font-bold text-lg ar hidden">3.4 نظام المناطق الحرة</span>
+                        <svg class="w-6 h-6 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="p-6 pt-0">
+                            <p class="text-gray-300 en">Projects in Free Zones are essentially exempt from all corporate income taxes. Instead, they pay a levy of <strong>1%</strong> on the value of goods entering (for storage) or leaving (for manufacturing) the zone. These zones are strictly for export-oriented industries.<span class="citation" title="OECD, 2020">²³</span></p>
+                            <p class="text-gray-300 ar hidden">المشاريع في المناطق الحرة معفاة أساساً من جميع ضرائب الدخل على الشركات. بدلاً من ذلك، تدفع رسماً بنسبة <strong>1%</strong> على قيمة البضائع الداخلة أو الخارجة من المنطقة. هذه المناطق مخصصة حصرياً للصناعات الموجهة للتصدير.<span class="citation">²³</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2023-2024 Reforms Section -->
+        <section id="reforms" class="section-card glass rounded-3xl p-8 md:p-12">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="w-12 h-12 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl flex items-center justify-center text-white font-bold text-xl">6</div>
+                <h2 class="text-3xl font-bold serif en">The 2023-2024 Reform Wave</h2>
+                <h2 class="text-3xl font-bold serif ar hidden">موجة إصلاحات 2023-2024</h2>
+            </div>
+
+            <p class="text-gray-300 mb-8 en">
+                The global economic disruptions of 2020-2023 exposed vulnerabilities in the Egyptian economy. As foreign capital fled emerging markets, Egypt faced a severe foreign exchange crisis. In response, the government enacted <strong>Law No. 160 of 2023</strong>.<span class="citation" title="EY, 2023">⁴</span>
+            </p>
+            <p class="text-gray-300 mb-8 ar hidden">
+                كشفت الاضطرابات الاقتصادية العالمية في 2020-2023 عن نقاط ضعف في الاقتصاد المصري. استجابةً لذلك، أصدرت الحكومة <strong>القانون رقم 160 لعام 2023</strong>.<span class="citation">⁴</span>
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Cash Incentive -->
+                <div class="bg-gradient-to-br from-green-500/10 to-emerald-600/5 p-8 rounded-2xl border border-green-500/20">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-4xl">💰</span>
+                        <h3 class="text-xl font-bold en">Cash Investment Incentive</h3>
+                        <h3 class="text-xl font-bold ar hidden">حافز الاستثمار النقدي</h3>
+                    </div>
+                    <ul class="space-y-3 text-gray-300">
+                        <li class="flex items-start gap-2">
+                            <span class="text-green-400">•</span>
+                            <span class="en"><strong>35-55%</strong> cash refund of income tax paid</span>
+                            <span class="ar hidden">استرداد نقدي <strong>35-55%</strong> من ضريبة الدخل المدفوعة</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-green-400">•</span>
+                            <span class="en">Targets industrial & strategic industries</span>
+                            <span class="ar hidden">يستهدف الصناعات والقطاعات الاستراتيجية</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-green-400">•</span>
+                            <span class="en">Requires <strong>50%+ foreign currency</strong> financing</span>
+                            <span class="ar hidden">يتطلب تمويلاً بالعملة الأجنبية <strong>بنسبة 50%+</strong></span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-green-400">•</span>
+                            <span class="en">Disbursed within <strong>45 days</strong></span>
+                            <span class="ar hidden">يُصرف خلال <strong>45 يوماً</strong></span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Golden License -->
+                <div class="bg-gradient-to-br from-yellow-500/10 to-amber-600/5 p-8 rounded-2xl border border-yellow-500/20">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-4xl">🏅</span>
+                        <h3 class="text-xl font-bold en">The Golden License</h3>
+                        <h3 class="text-xl font-bold ar hidden">الرخصة الذهبية</h3>
+                    </div>
+                    <p class="text-gray-300 mb-4 en">A single comprehensive approval from the Cabinet covering:</p>
+                    <p class="text-gray-300 mb-4 ar hidden">موافقة شاملة واحدة من مجلس الوزراء تغطي:</p>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex items-start gap-2">
+                            <span class="text-yellow-400">✓</span>
+                            <span class="en">Construction Permits</span>
+                            <span class="ar hidden">تصاريح البناء</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-yellow-400">✓</span>
+                            <span class="en">Operational Licenses</span>
+                            <span class="ar hidden">التراخيص التشغيلية</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-yellow-400">✓</span>
+                            <span class="en">Company Establishment</span>
+                            <span class="ar hidden">تأسيس الشركات</span>
+                        </li>
+                    </ul>
+                    <div class="mt-4 bg-yellow-500/10 p-3 rounded-lg">
+                        <p class="text-sm text-gray-400 en"><strong>Case Study - Yazaki (Japan):</strong> $33M factory, 3,000+ jobs, €100M annual exports</p>
+                        <p class="text-sm text-gray-400 ar hidden"><strong>دراسة حالة - يازاكي (اليابان):</strong> مصنع بـ 33 مليون دولار، أكثر من 3000 وظيفة، صادرات سنوية 100 مليون يورو</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Green Hydrogen Section -->
+        <section id="sectors" class="section-card glass rounded-3xl p-8 md:p-12">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="w-12 h-12 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl flex items-center justify-center text-white font-bold text-xl">7</div>
+                <h2 class="text-3xl font-bold serif en">Sectoral Deep Dives</h2>
+                <h2 class="text-3xl font-bold serif ar hidden">تحليل قطاعي معمق</h2>
+            </div>
+
+            <!-- Green Hydrogen -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-green-400 mb-6 en">5.1 The Green Hydrogen Hub Strategy</h3>
+                <h3 class="text-2xl font-bold text-green-400 mb-6 ar hidden">5.1 استراتيجية مركز الهيدروجين الأخضر</h3>
+
+                <p class="text-gray-300 mb-6 en">
+                    With abundant solar irradiance, high wind speeds, and proximity to Europe, Egypt aims to capture <strong>5-8% of the global green hydrogen market by 2040</strong>. Law No. 2 of 2024 was passed specifically for Green Hydrogen and its derivatives.<span class="citation" title="GH2, 2025">¹³</span>
+                </p>
+                <p class="text-gray-300 mb-6 ar hidden">
+                    مع وفرة الإشعاع الشمسي وسرعة الرياح العالية والقرب من أوروبا، تهدف مصر إلى الاستحواذ على <strong>5-8% من سوق الهيدروجين الأخضر العالمي بحلول 2040</strong>. صدر القانون رقم 2 لعام 2024 خصيصاً للهيدروجين الأخضر ومشتقاته.<span class="citation">¹³</span>
+                </p>
+
+                <div class="grid md:grid-cols-4 gap-4 mb-8">
+                    <div class="bg-green-500/10 p-4 rounded-xl text-center border border-green-500/20">
+                        <p class="text-3xl font-bold text-green-400">33-55%</p>
+                        <p class="text-sm text-gray-400 en">Tax Cash Rebate</p>
+                        <p class="text-sm text-gray-400 ar hidden">استرداد ضريبي نقدي</p>
+                    </div>
+                    <div class="bg-green-500/10 p-4 rounded-xl text-center border border-green-500/20">
+                        <p class="text-3xl font-bold text-green-400">0%</p>
+                        <p class="text-sm text-gray-400 en">VAT on Equipment</p>
+                        <p class="text-sm text-gray-400 ar hidden">ضريبة القيمة المضافة على المعدات</p>
+                    </div>
+                    <div class="bg-green-500/10 p-4 rounded-xl text-center border border-green-500/20">
+                        <p class="text-3xl font-bold text-green-400">30%</p>
+                        <p class="text-sm text-gray-400 en">Port Fee Reduction</p>
+                        <p class="text-sm text-gray-400 ar hidden">تخفيض رسوم الموانئ</p>
+                    </div>
+                    <div class="bg-green-500/10 p-4 rounded-xl text-center border border-green-500/20">
+                        <p class="text-3xl font-bold text-green-400">$40B+</p>
+                        <p class="text-sm text-gray-400 en">MoUs Signed (2024)</p>
+                        <p class="text-sm text-gray-400 ar hidden">مذكرات تفاهم موقعة (2024)</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-800/50 p-6 rounded-xl">
+                    <h4 class="font-bold text-lg mb-3 en">Major Deals</h4>
+                    <h4 class="font-bold text-lg mb-3 ar hidden">الصفقات الكبرى</h4>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-4">
+                            <span class="text-orange-400 font-bold">Scatec (Norway)</span>
+                            <span class="text-gray-400 en">$3.6B portfolio, €30M PtX grant</span>
+                            <span class="text-gray-400 ar hidden">محفظة 3.6 مليار دولار، منحة PtX بـ 30 مليون يورو</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="text-orange-400 font-bold">Global Consortia</span>
+                            <span class="text-gray-400 en">BP, Masdar, Voltalia, DAI Infrastruktur</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ras El Hekma -->
+            <div class="bg-gradient-to-r from-purple-500/10 to-pink-500/10 p-8 rounded-2xl border border-purple-500/20">
+                <h3 class="text-2xl font-bold text-purple-400 mb-4 en">5.2 The Ras El Hekma Deal: A Sovereign Anomaly</h3>
+                <h3 class="text-2xl font-bold text-purple-400 mb-4 ar hidden">5.2 صفقة رأس الحكمة: حالة سيادية استثنائية</h3>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <p class="text-gray-300 en">
+                            The <strong>$35 billion</strong> deal with ADQ (UAE) in early 2024 was a sovereign-to-sovereign transaction driven by geopolitical support. It pushed total FDI inflows to a record <strong>$46.1 billion</strong>.<span class="citation" title="State Dept, 2025">⁹</span>
+                        </p>
+                        <p class="text-gray-300 ar hidden">
+                            كانت صفقة <strong>35 مليار دولار</strong> مع ADQ (الإمارات) في أوائل 2024 معاملة سيادية. دفعت إجمالي تدفقات الاستثمار الأجنبي المباشر إلى رقم قياسي <strong>46.1 مليار دولار</strong>.<span class="citation">⁹</span>
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-center">
+                        <div class="text-center">
+                            <p class="text-5xl font-bold gradient-text">$35B</p>
+                            <p class="text-gray-400 en">Single Deal Value</p>
+                            <p class="text-gray-400 ar hidden">قيمة صفقة واحدة</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Economic Analysis Section -->
+        <section id="analysis" class="section-card glass rounded-3xl p-8 md:p-12">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="w-12 h-12 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl flex items-center justify-center text-white font-bold text-xl">8</div>
+                <h2 class="text-3xl font-bold serif en">Economic Analysis: Structural Challenges</h2>
+                <h2 class="text-3xl font-bold serif ar hidden">التحليل الاقتصادي: التحديات الهيكلية</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 mb-12">
+                <!-- Missing Middle -->
+                <div class="bg-slate-800/50 p-6 rounded-2xl border-t-4 border-orange-500">
+                    <h3 class="font-bold text-lg mb-3 en">The "Missing Middle"</h3>
+                    <h3 class="font-bold text-lg mb-3 ar hidden">"الحلقة المفقودة"</h3>
+                    <p class="text-sm text-gray-400 en">
+                        Egypt is dominated by large firms and micro-enterprises. SMEs struggle to qualify for incentives, keeping FDI concentrated in capital-intensive enclaves.<span class="citation" title="Ikram & Nassar, 2022">³⁶</span>
+                    </p>
+                    <p class="text-sm text-gray-400 ar hidden">
+                        يهيمن على مصر الشركات الكبيرة والمشاريع الصغيرة جداً. تكافح الشركات الصغيرة والمتوسطة للتأهل للحوافز.<span class="citation">³⁶</span>
+                    </p>
+                </div>
+
+                <!-- Monetary Policy -->
+                <div class="bg-slate-800/50 p-6 rounded-2xl border-t-4 border-red-500">
+                    <h3 class="font-bold text-lg mb-3 en">Monetary Instability</h3>
+                    <h3 class="font-bold text-lg mb-3 ar hidden">عدم الاستقرار النقدي</h3>
+                    <p class="text-sm text-gray-400 en">
+                        A 30% tax deduction loses allure if inflation runs at 35%. The EGP lost over 60% of value against USD in 2022-2024.<span class="citation" title="Kirsanli et al., 2022">³⁷</span>
+                    </p>
+                    <p class="text-sm text-gray-400 ar hidden">
+                        يفقد خصم ضريبي 30% جاذبيته إذا وصل التضخم إلى 35%. فقد الجنيه المصري أكثر من 60% من قيمته مقابل الدولار في 2022-2024.<span class="citation">³⁷</span>
+                    </p>
+                </div>
+
+                <!-- Rentier State -->
+                <div class="bg-slate-800/50 p-6 rounded-2xl border-t-4 border-yellow-500">
+                    <h3 class="font-bold text-lg mb-3 en">The Rentier State Trap</h3>
+                    <h3 class="font-bold text-lg mb-3 ar hidden">فخ الدولة الريعية</h3>
+                    <p class="text-sm text-gray-400 en">
+                        Reliance on mega-deals like Ras El Hekma suggests solving fiscal gaps through asset sales rather than organic production growth.<span class="citation" title="Amin, 1995">⁶</span>
+                    </p>
+                    <p class="text-sm text-gray-400 ar hidden">
+                        الاعتماد على الصفقات الكبرى مثل رأس الحكمة يشير إلى سد الفجوات المالية من خلال بيع الأصول بدلاً من النمو الإنتاجي العضوي.<span class="citation">⁶</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- FDI Chart -->
+            <div class="bg-slate-800/50 p-6 rounded-2xl">
+                <h3 class="font-bold text-lg mb-6 en">Net FDI Inflows to Egypt (2014-2024)</h3>
+                <h3 class="font-bold text-lg mb-6 ar hidden">صافي تدفقات الاستثمار الأجنبي المباشر إلى مصر (2014-2024)</h3>
+                <div class="chart-container">
+                    <canvas id="fdiChart"></canvas>
+                </div>
+                <p class="text-xs text-gray-500 mt-4 text-center en">Source: Central Bank of Egypt, World Bank, State Department Reports</p>
+                <p class="text-xs text-gray-500 mt-4 text-center ar hidden">المصدر: البنك المركزي المصري، البنك الدولي، تقارير وزارة الخارجية الأمريكية</p>
+            </div>
+        </section>
+
+        <!-- Comparative Analysis -->
+        <section id="comparative" class="section-card glass rounded-3xl p-8 md:p-12">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="w-12 h-12 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl flex items-center justify-center text-white font-bold text-xl">9</div>
+                <h2 class="text-3xl font-bold serif en">Comparative Analysis: Regional Landscape</h2>
+                <h2 class="text-3xl font-bold serif ar hidden">التحليل المقارن: المشهد الإقليمي</h2>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="table-modern w-full text-sm">
+                    <thead>
+                        <tr class="text-left">
+                            <th class="en">Feature</th>
+                            <th class="ar hidden">الميزة</th>
+                            <th class="en">Egypt</th>
+                            <th class="ar hidden">مصر</th>
+                            <th class="en">Morocco</th>
+                            <th class="ar hidden">المغرب</th>
+                            <th class="en">Saudi Arabia</th>
+                            <th class="ar hidden">السعودية</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-gray-300">
+                        <tr>
+                            <td class="font-semibold en">Primary Incentive</td>
+                            <td class="font-semibold ar hidden">الحافز الرئيسي</td>
+                            <td class="en">30-50% Deduction + 35-55% Cash Refund</td>
+                            <td class="ar hidden">خصم 30-50% + استرداد نقدي 35-55%</td>
+                            <td class="en">Free Zones (0% for 5 yrs)</td>
+                            <td class="ar hidden">مناطق حرة (0% لـ 5 سنوات)</td>
+                            <td class="en">30-year tax holiday for RHQs</td>
+                            <td class="ar hidden">إعفاء ضريبي 30 سنة للمقرات الإقليمية</td>
+                        </tr>
+                        <tr>
+                            <td class="font-semibold en">Corp. Tax Rate</td>
+                            <td class="font-semibold ar hidden">معدل ضريبة الشركات</td>
+                            <td>22.5%</td>
+                            <td>20%</td>
+                            <td>20%</td>
+                        </tr>
+                        <tr>
+                            <td class="font-semibold en">Focus Sectors</td>
+                            <td class="font-semibold ar hidden">القطاعات المستهدفة</td>
+                            <td class="en">Green Hydrogen, Logistics, Textiles</td>
+                            <td class="ar hidden">الهيدروجين الأخضر، اللوجستيات، النسيج</td>
+                            <td class="en">Automotive, Aerospace</td>
+                            <td class="ar hidden">السيارات، الفضاء</td>
+                            <td class="en">Tech, Tourism, Mining</td>
+                            <td class="ar hidden">التكنولوجيا، السياحة، التعدين</td>
+                        </tr>
+                        <tr>
+                            <td class="font-semibold en">Strategic Advantage</td>
+                            <td class="font-semibold ar hidden">الميزة الاستراتيجية</td>
+                            <td class="en">105M Market, Suez Canal, Low Labor Cost</td>
+                            <td class="ar hidden">سوق 105 مليون، قناة السويس، عمالة رخيصة</td>
+                            <td class="en">EU Proximity, Auto Ecosystem</td>
+                            <td class="ar hidden">القرب من أوروبا، منظومة السيارات</td>
+                            <td class="en">PIF Capital, Low Energy Costs</td>
+                            <td class="ar hidden">رأس مال صندوق الاستثمارات، طاقة رخيصة</td>
+                        </tr>
+                        <tr>
+                            <td class="font-semibold en">Weakness</td>
+                            <td class="font-semibold ar hidden">نقطة الضعف</td>
+                            <td class="text-red-400 en">Bureaucracy, FX Volatility</td>
+                            <td class="text-red-400 ar hidden">البيروقراطية، تقلب العملة</td>
+                            <td class="text-red-400 en">Smaller Market</td>
+                            <td class="text-red-400 ar hidden">سوق أصغر</td>
+                            <td class="text-red-400 en">High Labor Cost (Saudization)</td>
+                            <td class="text-red-400 ar hidden">تكلفة عمالة عالية (السعودة)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Tax Comparison Chart -->
+            <div class="mt-8 bg-slate-800/50 p-6 rounded-2xl">
+                <h3 class="font-bold text-lg mb-6 en">Corporate Tax Rates Comparison (MENA)</h3>
+                <h3 class="font-bold text-lg mb-6 ar hidden">مقارنة معدلات ضريبة الشركات (الشرق الأوسط وشمال أفريقيا)</h3>
+                <div class="chart-container" style="height: 280px;">
+                    <canvas id="taxChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conclusion Section -->
+        <section id="conclusion" class="section-card bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl p-8 md:p-12 border border-orange-500/30">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="w-12 h-12 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl flex items-center justify-center text-white font-bold text-xl">10</div>
+                <h2 class="text-3xl font-bold serif en">Conclusion and Future Outlook</h2>
+                <h2 class="text-3xl font-bold serif ar hidden">الخلاصة والتوقعات المستقبلية</h2>
+            </div>
+
+            <div class="prose prose-lg prose-invert max-w-none mb-8">
+                <p class="text-gray-300 en">
+                    The trajectory of tax incentives and FDI in Egypt reflects a nation in the midst of profound economic restructuring. Moving away from the blunt instrument of tax holidays, Egypt has adopted a more sophisticated, compliance-oriented framework aligned with global standards (BEPS).<span class="citation" title="IBFD, 2018">¹⁵</span>
+                </p>
+                <p class="text-gray-300 ar hidden">
+                    يعكس مسار الحوافز الضريبية والاستثمار الأجنبي المباشر في مصر أمة في خضم إعادة هيكلة اقتصادية عميقة. ابتعدت مصر عن الأداة الفجة للإعفاءات الضريبية واعتمدت إطاراً أكثر تطوراً يتوافق مع المعايير العالمية.<span class="citation">¹⁵</span>
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+                <div>
+                    <h3 class="text-xl font-bold text-orange-400 mb-4 en">Key Conclusions</h3>
+                    <h3 class="text-xl font-bold text-orange-400 mb-4 ar hidden">الاستنتاجات الرئيسية</h3>
+                    <ol class="space-y-3 text-gray-300">
+                        <li class="flex gap-3">
+                            <span class="text-orange-400 font-bold">1.</span>
+                            <span class="en"><strong>Legislative Maturity:</strong> Laws 72/2017, 160/2023, and 2/2024 provide a robust toolkit targeting real capital formation.</span>
+                            <span class="ar hidden"><strong>النضج التشريعي:</strong> توفر القوانين 72/2017 و160/2023 و2/2024 مجموعة أدوات قوية تستهدف تكوين رأس المال الحقيقي.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="text-orange-400 font-bold">2.</span>
+                            <span class="en"><strong>Golden License Efficacy:</strong> Most effective short-term tool for unlocking FDI, neutralizing bureaucratic risk.</span>
+                            <span class="ar hidden"><strong>فعالية الرخصة الذهبية:</strong> الأداة الأكثر فعالية على المدى القصير لفتح الاستثمار الأجنبي المباشر.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="text-orange-400 font-bold">3.</span>
+                            <span class="en"><strong>Green Pivot:</strong> Egypt successfully positioned as a future Green Hydrogen hub with world-class incentives.</span>
+                            <span class="ar hidden"><strong>التحول الأخضر:</strong> نجحت مصر في التموضع كمركز مستقبلي للهيدروجين الأخضر بحوافز عالمية المستوى.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="text-orange-400 font-bold">4.</span>
+                            <span class="en"><strong>Macro-Prerequisite:</strong> No tax incentives can compensate for a dysfunctional FX market.</span>
+                            <span class="ar hidden"><strong>المتطلب الكلي:</strong> لا يمكن لأي حوافز ضريبية تعويض سوق صرف أجنبي مختل.</span>
+                        </li>
+                    </ol>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold text-green-400 mb-4 en">Recommendations</h3>
+                    <h3 class="text-xl font-bold text-green-400 mb-4 ar hidden">التوصيات</h3>
+                    <ul class="space-y-3 text-gray-300">
+                        <li class="flex gap-3">
+                            <span class="text-green-400">→</span>
+                            <span class="en"><strong>Institutionalize Efficiency:</strong> Extend Golden License benefits to the general investment regime for SMEs.</span>
+                            <span class="ar hidden"><strong>مأسسة الكفاءة:</strong> توسيع مزايا الرخصة الذهبية لنظام الاستثمار العام للشركات الصغيرة والمتوسطة.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="text-green-400">→</span>
+                            <span class="en"><strong>Transparency:</strong> Reduce discretion of Supreme Council in granting incentives to reduce corruption risks.</span>
+                            <span class="ar hidden"><strong>الشفافية:</strong> تقليل السلطة التقديرية للمجلس الأعلى في منح الحوافز للحد من مخاطر الفساد.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="text-green-400">→</span>
+                            <span class="en"><strong>Focus on Value Addition:</strong> Tie incentives to local content rather than just capital expenditure.</span>
+                            <span class="ar hidden"><strong>التركيز على القيمة المضافة:</strong> ربط الحوافز بالمحتوى المحلي بدلاً من مجرد الإنفاق الرأسمالي.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-orange-500/10 border border-orange-500/30 p-6 rounded-xl">
+                <p class="text-gray-200 text-lg italic en">
+                    "In the final analysis, Egypt's tax incentives are no longer just 'giveaways' but strategic policy instruments. Their success will depend on the government's ability to maintain the delicate balance between attracting foreign capital and fostering a resilient, productive domestic economy."
+                </p>
+                <p class="text-gray-200 text-lg italic ar hidden">
+                    "في التحليل النهائي، لم تعد الحوافز الضريبية في مصر مجرد 'هبات' بل أدوات سياسية استراتيجية. سيعتمد نجاحها على قدرة الحكومة على الحفاظ على التوازن الدقيق بين جذب رأس المال الأجنبي وتعزيز اقتصاد محلي مرن ومنتج."
+                </p>
+            </div>
+        </section>
+
+        <!-- References Section -->
+        <section id="references" class="section-card glass rounded-3xl p-8 md:p-12">
+            <h2 class="text-3xl font-bold serif mb-8 en">References & Bibliography</h2>
+            <h2 class="text-3xl font-bold serif mb-8 ar hidden">المراجع والببليوغرافيا</h2>
+
+            <div class="space-y-4 text-sm text-gray-300">
+                <div class="p-4 bg-slate-800/50 rounded-lg">
+                    <p><strong>Amin, G. A. (1995).</strong> <em>Egypt's Economic Predicament: A Study in the Interaction of External Pressure, Political Folly, and Social Tension in Egypt, 1960-1990</em>. Brill. pp. 22-40, 108-112.</p>
+                </div>
+                <div class="p-4 bg-slate-800/50 rounded-lg">
+                    <p><strong>Mohieldin, M., et al. (2024).</strong> <em>The Political Economy of Crisis Management and Reform in Egypt</em>. Palgrave Macmillan. pp. 11-40, 59-100, 143-156.</p>
+                </div>
+                <div class="p-4 bg-slate-800/50 rounded-lg">
+                    <p><strong>Moran, T. H. (2006).</strong> <em>Harnessing Foreign Direct Investment for Development: Policies for Developed and Developing Countries</em>. Center for Global Development. pp. 30-50.</p>
+                </div>
+                <div class="p-4 bg-slate-800/50 rounded-lg">
+                    <p><strong>Cotrut, M., & Munyandi, K. (Eds.). (2018).</strong> <em>Tax Incentives in the BEPS Era</em>. IBFD. pp. 12-30.</p>
+                </div>
+                <div class="p-4 bg-slate-800/50 rounded-lg">
+                    <p><strong>Ikram, K., & Nassar, H. (Eds.). (2022).</strong> <em>The Egyptian Economy in the Twenty-First Century</em>. American University in Cairo Press. pp. 10-25.</p>
+                </div>
+                <div class="p-4 bg-slate-800/50 rounded-lg">
+                    <p><strong>Massoud, N. (2017).</strong> <em>Assessment of FDI Incentives in Egypt</em>. Economic Research Forum Working Paper Series.</p>
+                </div>
+                <div class="p-4 bg-slate-800/50 rounded-lg">
+                    <p><strong>GAFI (2017).</strong> Investment Law No. 72 of 2017. General Authority for Investment and Free Zones.</p>
+                </div>
+                <div class="p-4 bg-slate-800/50 rounded-lg">
+                    <p><strong>Cabinet of Egypt (2023).</strong> Law No. 160 of 2023 amending Investment Law.</p>
+                </div>
+                <div class="p-4 bg-slate-800/50 rounded-lg">
+                    <p><strong>UNCTAD (2023).</strong> World Investment Report 2023. United Nations.</p>
+                </div>
+                <div class="p-4 bg-slate-800/50 rounded-lg">
+                    <p><strong>World Bank (2020).</strong> Doing Business 2020. Washington, DC.</p>
+                </div>
+            </div>
+
+            <div class="mt-8 text-center text-gray-500 text-sm">
+                <p class="en">Full list of 42 citations available in the original research document.</p>
+                <p class="ar hidden">القائمة الكاملة من 42 مرجعاً متاحة في وثيقة البحث الأصلية.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="glass mt-24 py-12">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <p class="text-gray-400 mb-4 en">Economic Research Report | Tax Incentives and Foreign Direct Investment in Egypt</p>
+            <p class="text-gray-400 mb-4 ar hidden">تقرير بحث اقتصادي | الحوافز الضريبية والاستثمار الأجنبي المباشر في مصر</p>
+            <p class="text-gray-500 text-sm">© 2024-2025 | Research Analysis</p>
+        </div>
+    </footer>
+
+    <script>
+        // Language Toggle
+        function setLanguage(lang) {
+            const html = document.documentElement;
+            const enElements = document.querySelectorAll('.en');
+            const arElements = document.querySelectorAll('.ar');
+            const btnEn = document.getElementById('btn-en');
+            const btnAr = document.getElementById('btn-ar');
+
+            if (lang === 'ar') {
+                html.setAttribute('lang', 'ar');
+                html.setAttribute('dir', 'rtl');
+                enElements.forEach(el => el.classList.add('hidden'));
+                arElements.forEach(el => el.classList.remove('hidden'));
+                btnAr.classList.add('active');
+                btnEn.classList.remove('active');
+            } else {
+                html.setAttribute('lang', 'en');
+                html.setAttribute('dir', 'ltr');
+                arElements.forEach(el => el.classList.add('hidden'));
+                enElements.forEach(el => el.classList.remove('hidden'));
+                btnEn.classList.add('active');
+                btnAr.classList.remove('active');
+            }
+        }
+
+        // Accordion Toggle
+        function toggleAccordion(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('svg');
+            content.classList.toggle('open');
+            icon.classList.toggle('rotate-180');
+        }
+
+        // FDI Chart
+        const ctxFDI = document.getElementById('fdiChart').getContext('2d');
+        new Chart(ctxFDI, {
+            type: 'line',
+            data: {
+                labels: ['2014', '2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024'],
+                datasets: [{
+                    label: 'Net FDI Inflows (USD Billion)',
+                    data: [4.6, 6.9, 8.1, 7.9, 7.7, 9.0, 5.9, 5.1, 8.9, 10.0, 46.1],
+                    borderColor: '#ed8936',
+                    backgroundColor: 'rgba(237, 137, 54, 0.1)',
+                    borderWidth: 3,
+                    pointBackgroundColor: '#fff',
+                    pointBorderColor: '#ed8936',
+                    pointRadius: 5,
+                    fill: true,
+                    tension: 0.3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { labels: { color: '#9ca3af' } },
+                    tooltip: {
+                        callbacks: {
+                            afterLabel: function(context) {
+                                if (context.label === '2017') return '*Law 72/2017 Enacted';
+                                if (context.label === '2020') return '*COVID-19 Impact';
+                                if (context.label === '2024') return '*Ras El Hekma Deal';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.1)' }, ticks: { color: '#9ca3af' } },
+                    x: { grid: { color: 'rgba(255,255,255,0.1)' }, ticks: { color: '#9ca3af' } }
+                }
+            }
+        });
+
+        // Tax Comparison Chart
+        const ctxTax = document.getElementById('taxChart').getContext('2d');
+        new Chart(ctxTax, {
+            type: 'bar',
+            data: {
+                labels: ['Egypt', 'UAE', 'Saudi Arabia', 'Morocco', 'Turkey'],
+                datasets: [{
+                    label: 'Corporate Tax Rate (%)',
+                    data: [22.5, 9.0, 20.0, 20.0, 25.0],
+                    backgroundColor: ['#ed8936', '#64748b', '#64748b', '#64748b', '#64748b'],
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { beginAtZero: true, max: 30, grid: { color: 'rgba(255,255,255,0.1)' }, ticks: { color: '#9ca3af' } },
+                    x: { grid: { display: false }, ticks: { color: '#9ca3af' } }
+                }
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
